@@ -3,8 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "export",
 
-  basePath: "/akarsh-priya-engagement",
-  assetPrefix: "/akarsh-priya-engagement/",
+  basePath: "/akarsh_priya_invitation",
 
   images: {
     unoptimized: true,
