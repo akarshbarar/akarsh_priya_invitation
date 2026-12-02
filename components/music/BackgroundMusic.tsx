@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { assetPath } from "@/lib/assetPath";
 
 export default function BackgroundMusic() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -31,25 +32,30 @@ export default function BackgroundMusic() {
     };
   }, []);
 
-  const toggleMusic = () => {
-    const audio = audioRef.current;
+const toggleMusic = async () => {
+  const audio = audioRef.current;
 
-    if (!audio) return;
+  if (!audio) return;
 
-    if (audio.paused) {
-      audio.play();
+  if (audio.paused) {
+    try {
+      audio.volume = 0.35;
+      await audio.play();
       setIsPlaying(true);
-    } else {
-      audio.pause();
+    } catch {
       setIsPlaying(false);
     }
-  };
+  } else {
+    audio.pause();
+    setIsPlaying(false);
+  }
+};
 
   return (
     <>
       <audio
         ref={audioRef}
-        src="/audio/engagement-music.mp3"
+        src={assetPath("/audio/engagement-music.mp3")}
         loop
         preload="auto"
       />

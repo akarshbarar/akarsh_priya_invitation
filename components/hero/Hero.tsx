@@ -4,6 +4,7 @@ import Image from "next/image";
 
 import Countdown from "./Countdown";
 import { eventDetails } from "@/lib/event";
+import { assetPath } from "@/lib/assetPath";
 
 export default function Hero() {
   return (
@@ -38,7 +39,7 @@ export default function Hero() {
         {/* Couple photo */}
         <div className="relative mb-7 aspect-[4/5] w-full max-w-[310px] overflow-hidden rounded-[10rem] border-[6px] border-white shadow-[0_20px_60px_rgba(75,45,30,0.18)]">
           <Image
-            src="/images/couple/hero.jpeg"
+          src={assetPath("/images/couple/hero.jpeg")}
             alt="Akarsh and Priya"
             fill
             priority

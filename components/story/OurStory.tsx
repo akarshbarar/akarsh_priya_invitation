@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
+import { assetPath } from "@/lib/assetPath";
 
 const story = [
   {
@@ -9,28 +10,28 @@ const story = [
     title: "The Beginning",
     description:
       "Every beautiful story has a beginning. Ours started with two people who had no idea what was waiting ahead.",
-    image: "/images/gallery/story-1.jpg",
+    image: assetPath("/images/gallery/story-1.jpg"),
   },
   {
     year: "2021",
     title: "Growing Together",
     description:
       "From little moments to unforgettable memories, every day gave us another reason to choose each other.",
-    image: "/images/gallery/story-2.jpg",
+    image: assetPath("/images/gallery/story-2.jpg"),
   },
   {
     year: "2024",
     title: "Our Favorite Memories",
     description:
       "Adventures, laughter, countless conversations and memories that became a part of who we are.",
-    image: "/images/gallery/story-3.jpg",
+    image: assetPath("/images/gallery/story-3.jpg"),
   },
   {
     year: "2026",
     title: "Forever",
     description:
       "And then came the moment when forever started to feel a little more real.",
-    image: "/images/gallery/story-4.JPG",
+    image: assetPath("/images/gallery/story-4.JPG"),
   },
 ];
 
