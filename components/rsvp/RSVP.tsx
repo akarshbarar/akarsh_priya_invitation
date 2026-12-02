@@ -2,8 +2,20 @@
 
 import { motion } from "motion/react";
 import { eventDetails } from "@/lib/event";
+import { getInvitationView } from "@/lib/getInvitationView";
+import { useEffect, useState } from "react";
+import type { InvitationView } from "@/config/invitation";
 
 export default function RSVP() {
+  const [view, setView] = useState<InvitationView>("guest");
+
+  useEffect(() => {
+    setView(getInvitationView());
+  }, []);
+
+  const showBrideFamily = view === "bride" || view === "guest";
+  const showGroomFamily = view === "groom" || view === "guest";
+
   return (
     <section className="relative overflow-hidden bg-[#fff8f2] px-5 py-24">
       {/* Ambient background */}
@@ -72,15 +84,24 @@ export default function RSVP() {
                 The
               </p>
 
-              <p className="mt-2 font-serif text-2xl text-[#3d2921]">
-                {eventDetails.families.groom}
-              </p>
 
-              <p className="my-2 text-sm text-[#b77b57]">&</p>
+              {/* Groom family */}
+              {showGroomFamily && (
+                <p className="font-serif text-2xl text-[#3d2921]">
+                  {eventDetails.families.groom}
+                </p>
+              )}
+              {/* Separator only when both families are visible */}
+              {showBrideFamily && showGroomFamily && (
+                <p className="my-2 text-sm text-[#b77b57]">&</p>
+              )}
 
-              <p className="font-serif text-2xl text-[#3d2921]">
-                {eventDetails.families.bride}
-              </p>
+                            {/* Bride family */}
+              {showBrideFamily && (
+                <p className="mt-2 font-serif text-2xl text-[#3d2921]">
+                  {eventDetails.families.bride}
+                </p>
+              )}
 
               <p className="mt-6 text-sm leading-7 text-[#795f52]">
                 look forward to celebrating

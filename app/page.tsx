@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import BackgroundMusic from "@/components/music/BackgroundMusic";
 import EventDetails from "@/components/event/EventDetails";
@@ -9,27 +9,45 @@ import InvitationCurtain from "@/components/invitation/InvitationCurtain";
 import OurStory from "@/components/story/OurStory";
 import RSVP from "@/components/rsvp/RSVP";
 import ClosingSection from "@/components/ui/ClosingSection";
+import { invitationConfig, type InvitationView } from "@/config/invitation";
+import { getInvitationView } from "@/lib/getInvitationView";
 
 export default function Home() {
   const [isInvitationOpen, setIsInvitationOpen] = useState(false);
+  const [view, setView] = useState<InvitationView>("guest");
+
+  useEffect(() => {
+    setView(getInvitationView());
+  }, []);
+
+  const sections = invitationConfig[view].sections;
 
   return (
     <main className="bg-[#fff8f2]">
       {!isInvitationOpen && (
-        <InvitationCurtain onOpen={() => setIsInvitationOpen(true)} />
+        <InvitationCurtain
+          onOpen={() => setIsInvitationOpen(true)}
+        />
       )}
 
-      <BackgroundMusic />
+      {sections.music && <BackgroundMusic />}
 
       <div>
         <Hero />
 
-        <OurStory />
+        {sections.story && <OurStory />}
 
-        <EventDetails />
+        {sections.venue && <EventDetails />}
 
-        <RSVP />
-        <ClosingSection />
+        {sections.rsvp && <RSVP />}
+
+        {sections.guestbook && (
+          <div>
+            {/* GuestBook will be enabled here later */}
+          </div>
+        )}
+
+        {sections.closing && <ClosingSection />}
       </div>
     </main>
   );
