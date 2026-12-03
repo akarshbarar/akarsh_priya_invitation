@@ -7,6 +7,72 @@ import { eventDetails } from "@/lib/event";
 
 export default function EventDetails() {
   const eventDate = new Date(eventDetails.event.date);
+  const openDirections = () => {
+  const { venue } = eventDetails;
+
+  const destination = encodeURIComponent(
+    `${venue.name}, ${venue.city}, ${venue.state}, ${venue.country}`,
+  );
+
+  const isAppleDevice =
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (isAppleDevice) {
+    window.location.href = `https://maps.apple.com/?q=${destination}`;
+    return;
+  }
+
+  window.open(
+    `https://www.google.com/maps/dir/?api=1&destination=${destination}`,
+    "_blank",
+    "noopener,noreferrer",
+  );
+};
+
+const addToCalendar = () => {
+  const { event, venue, couple } = eventDetails;
+
+  const startDate = `${event.date.replaceAll("-", "")}T170000`;
+  const endDate = `${event.date.replaceAll("-", "")}T210000`;
+
+  const icsContent = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Akarsh & Priya//Engagement Invitation//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    `UID:${event.date}-akarsh-priya-engagement@invitation`,
+    `DTSTAMP:${new Date()
+      .toISOString()
+      .replace(/[-:]/g, "")
+      .replace(/\.\d{3}Z$/, "Z")}`,
+    `DTSTART;TZID=Asia/Kolkata:${startDate}`,
+    `DTEND;TZID=Asia/Kolkata:${endDate}`,
+    `SUMMARY:${couple.groom} & ${couple.bride} - Engagement`,
+    `LOCATION:${venue.name}, ${venue.city}, ${venue.state}, ${venue.country}`,
+    `DESCRIPTION:Engagement celebration of ${couple.groom} & ${couple.bride}.`,
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+
+  const blob = new Blob([icsContent], {
+    type: "text/calendar;charset=utf-8",
+  });
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "Akarsh-Priya-Engagement.ics";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
+};
   return (
     <section className="relative overflow-hidden bg-[#fff8f2] px-5 py-20">
       {/* Decorative glow */}
@@ -129,19 +195,21 @@ export default function EventDetails() {
 
           {/* Actions */}
           <div className="grid grid-cols-2 gap-3 bg-[#fffaf6] p-5">
-            <button
-              type="button"
-              className="rounded-full border border-[#c96f3d] px-4 py-3 text-xs font-medium uppercase tracking-[0.15em] text-[#a84f27] transition-colors hover:bg-[#fdf0e7] active:scale-95"
-            >
-              Add to Calendar
-            </button>
+         <button
+  type="button"
+  onClick={addToCalendar}
+  className="rounded-full border border-[#c96f3d] px-4 py-3 text-xs font-medium uppercase tracking-[0.15em] text-[#a84f27] transition-colors hover:bg-[#fdf0e7] active:scale-95"
+>
+  Add to Calendar
+</button>
 
             <button
-              type="button"
-              className="rounded-full bg-[#a84f27] px-4 py-3 text-xs font-medium uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#8f421f] active:scale-95"
-            >
-              Directions
-            </button>
+  type="button"
+  onClick={openDirections}
+  className="rounded-full bg-[#a84f27] px-4 py-3 text-xs font-medium uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#8f421f] active:scale-95"
+>
+  Directions
+</button>
           </div>
         </motion.div>
 

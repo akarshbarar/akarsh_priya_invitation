@@ -2,6 +2,9 @@
 
 import { motion } from "motion/react";
 import { eventDetails } from "@/lib/event";
+import { useEffect, useState } from "react";
+import { InvitationView } from "@/config/invitation";
+import { getInvitationView } from "@/lib/getInvitationView";
 export default function ClosingSection() {
   const scrollToTop = () => {
     window.scrollTo({
@@ -9,6 +12,20 @@ export default function ClosingSection() {
       behavior: "smooth",
     });
   };
+  const [view, setView] = useState<InvitationView>("guest");
+  
+    useEffect(() => {
+      setView(getInvitationView());
+    }, []);
+  const firstName =
+  view === "bride"
+    ? eventDetails.couple.bride
+    : eventDetails.couple.groom;
+
+const secondName =
+  view === "bride"
+    ? eventDetails.couple.groom
+    : eventDetails.couple.bride;
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#fff8f2] via-[#f4c7a1]/30 to-[#c96f3d] px-5 pb-10 pt-24">
@@ -42,9 +59,9 @@ export default function ClosingSection() {
           </div>
 
           <p className="font-serif text-3xl text-[#3d2921]">
-            {eventDetails.couple.groom}
+            {firstName}
             <span className="mx-2 text-[#a84f27]">♥</span>
-            {eventDetails.couple.bride}
+            {secondName}
           </p>
 
           <p className="mt-4 text-xs uppercase tracking-[0.3em] text-[#795f52]">
@@ -75,7 +92,7 @@ export default function ClosingSection() {
           </p>
 
           <p className="mt-2 font-serif text-sm text-[#fff8f2]/90">
-            Akarsh & Priya
+            {firstName} & {secondName}
           </p>
         </div>
       </div>

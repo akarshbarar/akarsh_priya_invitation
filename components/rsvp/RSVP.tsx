@@ -1,11 +1,13 @@
 "use client";
 
 import { motion } from "motion/react";
-import { eventDetails } from "@/lib/event";
 import { getInvitationView } from "@/lib/getInvitationView";
 import { useEffect, useState } from "react";
-import type { InvitationView } from "@/config/invitation";
-
+import {
+  invitationConfig,
+  type InvitationView,
+} from "@/config/invitation";
+import { eventDetails } from "@/lib/event";
 export default function RSVP() {
   const [view, setView] = useState<InvitationView>("guest");
 
@@ -15,6 +17,21 @@ export default function RSVP() {
 
   const showBrideFamily = view === "bride" || view === "guest";
   const showGroomFamily = view === "groom" || view === "guest";
+
+useEffect(() => {
+  setView(getInvitationView());
+}, []);
+
+
+const firstName =
+  view === "bride"
+    ? eventDetails.couple.bride
+    : eventDetails.couple.groom;
+
+const secondName =
+  view === "bride"
+    ? eventDetails.couple.groom
+    : eventDetails.couple.bride;
 
   return (
     <section className="relative overflow-hidden bg-[#fff8f2] px-5 py-24">
@@ -101,7 +118,7 @@ export default function RSVP() {
                 <p className="mt-2 font-serif text-2xl text-[#3d2921]">
                   {eventDetails.families.bride}
                 </p>
-              )}
+              )};
 
               <p className="mt-6 text-sm leading-7 text-[#795f52]">
                 look forward to celebrating
@@ -115,7 +132,7 @@ export default function RSVP() {
                 </p>
 
                 <p className="mt-2 text-[10px] uppercase tracking-[0.3em] text-[#9a6b4f]">
-                  {eventDetails.couple.groom} & {eventDetails.couple.bride}
+                  {firstName} & {secondName}
                 </p>
               </div>
             </div>

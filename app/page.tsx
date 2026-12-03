@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -9,7 +10,12 @@ import InvitationCurtain from "@/components/invitation/InvitationCurtain";
 import OurStory from "@/components/story/OurStory";
 import RSVP from "@/components/rsvp/RSVP";
 import ClosingSection from "@/components/ui/ClosingSection";
-import { invitationConfig, type InvitationView } from "@/config/invitation";
+
+import {
+  invitationConfig,
+  type InvitationView,
+} from "@/config/invitation";
+
 import { getInvitationView } from "@/lib/getInvitationView";
 
 export default function Home() {
@@ -23,12 +29,10 @@ export default function Home() {
   const sections = invitationConfig[view].sections;
 
   return (
-    <main className="bg-[#fff8f2]">
-      {!isInvitationOpen && (
-        <InvitationCurtain
-          onOpen={() => setIsInvitationOpen(true)}
-        />
-      )}
+    <main className="relative bg-[#fff8f2]">
+      {/* ========================================================= */}
+      {/* MAIN WEBSITE                                               */}
+      {/* ========================================================= */}
 
       {sections.music && <BackgroundMusic />}
 
@@ -49,6 +53,24 @@ export default function Home() {
 
         {sections.closing && <ClosingSection />}
       </div>
+
+      {/* ========================================================= */}
+      {/* CURTAIN                                                   */}
+      {/* ========================================================= */}
+
+      <InvitationCurtain
+        onOpen={() => setIsInvitationOpen(true)}
+      />
+
+      {/* ========================================================= */}
+      {/* OPEN CURTAIN SIDE EFFECT                                  */}
+      {/* ========================================================= */}
+
+      <div
+        className={`pointer-events-none fixed inset-0 z-[49] transition-opacity duration-700 ${
+          isInvitationOpen ? "opacity-100" : "opacity-0"
+        }`}
+      />
     </main>
   );
 }

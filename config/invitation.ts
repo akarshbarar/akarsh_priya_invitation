@@ -10,15 +10,20 @@ export type SectionVisibility = {
   closing: boolean;
 };
 
+type InvitationViewConfig = {
+  heroImage: string;
+  sections: SectionVisibility;
+};
+
 export const invitationConfig: Record<
   InvitationView,
-  {
-    sections: SectionVisibility;
-  }
+  InvitationViewConfig
 > = {
   guest: {
+    heroImage: "/images/couple/hero.jpeg",
+
     sections: {
-      story: false,
+      story: true,
       gallery: true,
       venue: true,
       rsvp: true,
@@ -29,6 +34,8 @@ export const invitationConfig: Record<
   },
 
   bride: {
+    heroImage:"/images/couple/couple.png",
+
     sections: {
       story: false,
       gallery: true,
@@ -41,8 +48,10 @@ export const invitationConfig: Record<
   },
 
   groom: {
+    heroImage: "/images/couple/couple.png",
+
     sections: {
-      story: true,
+      story: false,
       gallery: true,
       venue: true,
       rsvp: true,

@@ -5,8 +5,33 @@ import Image from "next/image";
 import Countdown from "./Countdown";
 import { eventDetails } from "@/lib/event";
 import { assetPath } from "@/lib/assetPath";
+import { useEffect, useState } from "react";
+
+import {
+  invitationConfig,
+  type InvitationView,
+} from "@/config/invitation";
+
+import { getInvitationView } from "@/lib/getInvitationView";
 
 export default function Hero() {
+
+  const [view, setView] = useState<InvitationView>("guest");
+
+useEffect(() => {
+  setView(getInvitationView());
+}, []);
+
+const heroImage = invitationConfig[view].heroImage;
+const firstName =
+  view === "bride"
+    ? eventDetails.couple.bride
+    : eventDetails.couple.groom;
+
+const secondName =
+  view === "bride"
+    ? eventDetails.couple.groom
+    : eventDetails.couple.bride;
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#fdf8f3] px-5 py-12 text-center">
       {/* Background glow */}
@@ -22,9 +47,9 @@ export default function Hero() {
 
         {/* Names */}
         <h1 className="font-serif text-5xl leading-tight text-[#3d2921] sm:text-6xl">
-          {eventDetails.couple.groom}
+          {firstName}
           <span className="mx-2 text-[#b77b57]">&</span>
-          {eventDetails.couple.bride}
+          {secondName}
         </h1>
 
         {/* Ornament */}
@@ -38,15 +63,14 @@ export default function Hero() {
 
         {/* Couple photo */}
         <div className="relative mb-7 aspect-[4/5] w-full max-w-[310px] overflow-hidden rounded-[10rem] border-[6px] border-white shadow-[0_20px_60px_rgba(75,45,30,0.18)]">
-          <Image
-          src={assetPath("/images/couple/hero.jpeg")}
-            alt="Akarsh and Priya"
-            fill
-            priority
-            className="object-cover"
-            sizes="(max-width: 640px) 80vw, 310px"
-          />
-
+<Image
+  src={assetPath(heroImage)}
+  alt="Akarsh and Priya"
+  fill
+  priority
+  className="object-cover"
+  sizes="(max-width: 640px) 80vw, 310px"
+/>
           {/* Soft overlay */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-white/10" />
         </div>
