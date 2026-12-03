@@ -85,14 +85,16 @@ export default function InvitationCurtain({
       {/* ========================================================= */}
 
       <div
-        className={`absolute inset-y-0 left-0 z-20 w-1/2 origin-left overflow-visible transition-transform duration-[1550ms] ${
-          isOpening ? "scale-x-[0.27]" : "scale-x-100"
-        }`}
-        style={{
-          transitionTimingFunction:
-            "cubic-bezier(0.77, 0, 0.175, 1)",
-        }}
-      >
+  className={`absolute inset-y-0 left-0 z-20 w-1/2 origin-left overflow-visible transition-transform duration-[1550ms] ${
+    isOpening
+      ? "scale-x-[0.06] sm:scale-x-[0.10]"
+      : "scale-x-100"
+  }`}
+  style={{
+    transitionTimingFunction:
+      "cubic-bezier(0.77, 0, 0.175, 1)",
+  }}
+>
         {/* Fabric */}
         <div className="absolute inset-0 overflow-hidden bg-gradient-to-r from-[#5c2115] via-[#a84f2b] to-[#7b301b]">
           {/* Large fabric folds */}
@@ -138,14 +140,16 @@ export default function InvitationCurtain({
       {/* ========================================================= */}
 
       <div
-        className={`absolute inset-y-0 right-0 z-20 w-1/2 origin-right overflow-visible transition-transform duration-[1550ms] ${
-          isOpening ? "scale-x-[0.27]" : "scale-x-100"
-        }`}
-        style={{
-          transitionTimingFunction:
-            "cubic-bezier(0.77, 0, 0.175, 1)",
-        }}
-      >
+  className={`absolute inset-y-0 right-0 z-20 w-1/2 origin-right overflow-visible transition-transform duration-[1550ms] ${
+    isOpening
+      ? "scale-x-[0.06] sm:scale-x-[0.10]"
+      : "scale-x-100"
+  }`}
+  style={{
+    transitionTimingFunction:
+      "cubic-bezier(0.77, 0, 0.175, 1)",
+  }}
+>
         {/* Fabric */}
         <div className="absolute inset-0 overflow-hidden bg-gradient-to-l from-[#5c2115] via-[#a84f2b] to-[#7b301b]">
           {/* Large fabric folds */}
